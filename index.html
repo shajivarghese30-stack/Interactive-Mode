@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌿 LifeLink Interactive Zone</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #d5f7e6, #fff9c4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    padding: 20px;
+    overflow-x: hidden;
+  }
+  h1 {
+    color: #1a237e;
+    background: white;
+    padding: 15px 25px;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  }
+  .section {
+    background: #ffffffb5;
+    backdrop-filter: blur(8px);
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    width: 400px;
+    text-align: center;
+    transition: transform 0.3s ease;
+  }
+  .section:hover { transform: translateY(-4px); }
+  h2 { color: #00796b; margin-bottom: 10px; }
+  button {
+    padding: 10px 15px;
+    background:#ffd54f;
+    color:#1a237e;
+    border:none;
+    border-radius:10px;
+    font-weight:600;
+    margin:5px;
+    cursor:pointer;
+    transition:0.3s;
+  }
+  button:hover { background:#fff176; }
+  #pollResult, #quizResult, #factOutput, #energyLevel {
+    margin-top:10px;
+    font-weight:600;
+  }
+  #eye {
+    width: 70px;
+    height: 70px;
+    background: radial-gradient(circle, #e0f2f1 40%, #80cbc4 90%);
+    border-radius: 50%;
+    position: relative;
+    overflow: hidden;
+    margin: 0 auto;
+  }
+  #pupil {
+    width: 20px;
+    height: 20px;
+    background: #004d40;
+    border-radius: 50%;
+    position: absolute;
+    top: 25px;
+    left: 25px;
+    transition: all 0.1s ease;
+  }
+  .energy-bar {
+    width: 100%;
+    height: 25px;
+    background: #c8e6c9;
+    border-radius: 15px;
+    overflow: hidden;
+    margin-top: 10px;
+  }
+  .energy-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #80cbc4, #a5d6a7);
+    transition: width 0.5s ease;
+  }
+</style>
+</head>
+<body>
+
+<h1>🌿 LifeLink Interactive Zone</h1>
+
+<!-- LIVE POLL -->
+<div class="section">
+  <h2>Live Poll 🌍</h2>
+  <p>Which feature of LifeLink do you love most?</p>
+  <button onclick="vote('AI')">AI Assistance</button>
+  <button onclick="vote('Design')">Smart Design</button>
+  <button onclick="vote('Innovation')">Innovation</button>
+  <p id="pollResult">Votes → AI: 0 | Design: 0 | Innovation: 0</p>
+</div>
+
+<!-- LIVE COUNTER -->
+<div class="section">
+  <h2>Visitor Counter 🔢</h2>
+  <p id="counterText">Total Interactions: 0</p>
+  <button onclick="incrementCounter()">Count Me In!</button>
+</div>
+
+<!-- MINI QUIZ -->
+<div class="section">
+  <h2>LifeLink Quiz 🧠</h2>
+  <p>Q: What is LifeLink powered by?</p>
+  <button onclick="checkQuiz('AI')">Artificial Intelligence</button>
+  <button onclick="checkQuiz('Electricity')">Electricity</button>
+  <button onclick="checkQuiz('Magic')">Magic</button>
+  <p id="quizResult"></p>
+</div>
+
+<!-- POP-UP FACTS -->
+<div class="section">
+  <h2>Random LifeLink Fact 💡</h2>
+  <button onclick="showFact()">Show a Fact</button>
+  <p id="factOutput"></p>
+</div>
+
+<!-- ROBOT EYE -->
+<div class="section">
+  <h2>LifeLink Vision 👁️</h2>
+  <div id="eye"><div id="pupil"></div></div>
+  <p style="font-size:13px;">(Move your mouse — LifeLink is watching!)</p>
+</div>
+
+<!-- ENERGY METER -->
+<div class="section">
+  <h2>Power Up LifeLink ⚡</h2>
+  <button onclick="powerUp()">Charge Energy</button>
+  <div class="energy-bar"><div class="energy-fill" id="energyFill"></div></div>
+  <p id="energyLevel">Energy: 0%</p>
+</div>
+
+<script>
+  // LIVE POLL
+  let votes = {AI:0, Design:0, Innovation:0};
+  function vote(option){
+    votes[option]++;
+    document.getElementById('pollResult').innerText =
+      `Votes → AI: ${votes.AI} | Design: ${votes.Design} | Innovation: ${votes.Innovation}`;
+  }
+
+  // LIVE COUNTER
+  let counter = 0;
+  function incrementCounter(){
+    counter++;
+    document.getElementById('counterText').innerText = `Total Interactions: ${counter}`;
+  }
+
+  // MINI QUIZ
+  function checkQuiz(answer){
+    const result = document.getElementById('quizResult');
+    if(answer === 'AI'){
+      result.innerText = "✅ Correct! LifeLink is powered by Artificial Intelligence.";
+      result.style.color = "#1b5e20";
+    } else {
+      result.innerText = "❌ Not quite! Try again.";
+      result.style.color = "#c62828";
+    }
+  }
+
+  // POP-UP FACTS
+  const facts = [
+    "LifeLink uses AI to make human life easier 💡",
+    "Inspired by sustainable and smart innovation 🌱",
+    "Combines technology with real-world problem solving 🤖",
+    "Designed to connect humans and technology seamlessly 🌍",
+    "Every click helps power LifeLink’s awareness ⚡"
+  ];
+  function showFact(){
+    const random = facts[Math.floor(Math.random() * facts.length)];
+    document.getElementById('factOutput').innerText = random;
+  }
+
+  // ROBOT EYE
+  const eye = document.getElementById('eye');
+  const pupil = document.getElementById('pupil');
+  document.addEventListener('mousemove', (e)=>{
+    const rect = eye.getBoundingClientRect();
+    const x = e.clientX - rect.left - rect.width/2;
+    const y = e.clientY - rect.top - rect.height/2;
+    const moveX = Math.min(Math.max(x/10, -15), 15);
+    const moveY = Math.min(Math.max(y/10, -15), 15);
+    pupil.style.transform = `translate(${moveX}px, ${moveY}px)`;
+  });
+
+  // ENERGY METER
+  let energy = 0;
+  function powerUp(){
+    if(energy < 100){
+      energy += 10;
+      document.getElementById('energyFill').style.width = energy + "%";
+      document.getElementById('energyLevel').innerText = `Energy: ${energy}%`;
+    } else {
+      document.getElementById('energyLevel').innerText = "⚡ Fully Charged! ⚡";
+    }
+  }
+</script>
+
+</body>
+</html>
